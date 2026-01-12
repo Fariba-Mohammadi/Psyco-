@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PsyBloom | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Background */
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url(paper-airplanes-pointing-brain-with-copy-space.jpg);
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            position: relative;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: start;
+            padding: 15px 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            gap: 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .site-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: #2980b9;
+        }
+
+        /* Animated PsyBloom Text */
+        .typing-container {
+            position: absolute;
+            top: 25%;
+            right: 5%;
+            transform: translateY(-50%);
+            font-size: 50px;
+            color: #ffffff;
+            font-weight: bold;
+            font-family: monospace;
+            text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+            margin-right: 200px;
+        }
+
+        /* Psychologist photo area */
+        .profile-photo {
+            position: absolute;
+            bottom: 20px;
+            left: 30px;
+            /* background-color: rgba(255, 255, 255, 0.5); */
+            /* padding: 10px; */
+            margin-left: 400px;
+            margin-bottom: 60px;
+            /* border-radius: 8px; */
+            /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); */
+            animation: float-glow 5s ease-in-out infinite;
+        }
+
+        .profile-photo img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        @keyframes float-glow {
+            0% {
+                transform:
+                    translate(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(1.5deg);
+            }
+
+            100% {
+                transform:
+                    translateY(0px) rotate(0deg);
+            }
+        }
+
+        .info-card {
+            position: absolute;
+            top: 200px;
+            right: 50px;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            color: #ffffff;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 5;
+            max-height: none;
+            height: auto;
+            overflow-y: visible;
+        }
+
+        .info-card h2 {
+            margin-bottom: 10px;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .info-card p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="cropped-sound-psychology-health-favicon.png" alt="Logo">
+            <span class="site-name">PsyBloom</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav> <!-- Animated PsyBloom Title -->
+    <div class="typing-container">
+        <span id="typing"></span>
+    </div> <!-- Psychologist Photo -->
+    <div class="profile-photo">
+        <img src="psychologist-g77e7b6742_1920.jpg" alt="Psychologist">
+    </div>
+
+    <div class="info-card">
+        <h2>Welcome to PsyBloom</h2>
+        <p>
+            Your trusted space for psychological wellness, therapy, and personal growth.
+            Discover expert consultations, free online courses, and mental health resources tailored just for you.
+            Our mission is to help you understand yourself better and heal emotionally.
+            With years of clinical experience, we offer support for anxiety, depression, trauma, and life challenges.
+            Join a safe, compassionate, and growth-centered journey toward a healthier mind.
+            Because your mental peace matters. Always.
+        </p>
+    </div>
+    </div>
+
+
+
+    <script>
+        // Typing Effect JavaScript
+        const text = "PsyBloom";
+        const typingElement = document.getElementById("typing");
+        let index = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            if (!isDeleting) {
+                typingElement.textContent += text[index];
+                index++;
+                if (index === text.length) {
+                    isDeleting = true;
+                    setTimeout(typeEffect, 1000);
+                    return;
+                }
+            } else {
+                typingElement.textContent = typingElement.textContent.slice(0, -1);
+                index--;
+                if (index === 0) {
+                    isDeleting = false;
+                }
+            }
+            setTimeout(typeEffect, isDeleting ? 100 : 200);
+        }
+
+        typeEffect();
+    </script>
+</body>
+
+</html>
